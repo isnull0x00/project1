@@ -4,6 +4,7 @@
 그린AI캠퍼스 1차 팀 프로젝트(COMMIT, 3인 · 2026.09.08 ~ 09.16)입니다.
 
 <img alt="Java 17" src="https://img.shields.io/badge/Java_17-007396?style=flat-square&logo=openjdk&logoColor=white"> <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white"> <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-1F1F1F?style=flat-square"> <img alt="MariaDB" src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white"> <img alt="Thymeleaf" src="https://img.shields.io/badge/Thymeleaf-005F0F?style=flat-square&logo=thymeleaf&logoColor=white"> <img alt="FullCalendar" src="https://img.shields.io/badge/FullCalendar-3788D8?style=flat-square">
+[![CI](https://github.com/isnull0x00/project1/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/isnull0x00/project1/actions/workflows/ci.yml)
 
 ## 예약 기능과 동시 예약 방지
 
