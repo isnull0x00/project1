@@ -52,7 +52,7 @@ INSERT INTO TIME_SLOT (SLOT_NO, SLOT_START, SLOT_END, SLOT_LABEL) VALUES
 -- 예약 (예약 1건 = 방문 1건. 헤더/상세를 나누지 않고 한 행으로 둠)
 CREATE TABLE RESERVE (
   RESERVE_NO         BIGINT       NOT NULL AUTO_INCREMENT,
-  MODEL_NAME         VARCHAR(100) NULL,                      -- [추정] 길이
+  MODEL_NAME         VARCHAR(100) NOT NULL,                  -- [추정] 길이. NOT NULL은 ReserveService 주석 기준
   MEM_ID             VARCHAR(30)  NOT NULL,
   TECHNICIAN_ID      BIGINT       NULL,                      -- 기사 테이블이 없어 임시 번호를 저장
   CATEGORY_NO        BIGINT       NOT NULL,

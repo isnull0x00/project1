@@ -32,10 +32,13 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:4.0.1'
 	testCompileOnly 'org.projectlombok:lombok'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter:2.0.5' //동시 예약 테스트용 실제 MariaDB 컨테이너
+	testImplementation 'org.testcontainers:testcontainers-mariadb:2.0.5'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
 }
 
 tasks.named('test') {
 	useJUnitPlatform()
+	inputs.file('docs/schema.sql') //동시 예약 테스트가 이 스키마로 DB를 만들므로, 바뀌면 테스트를 다시 실행
 }
