@@ -45,7 +45,7 @@ ALTER TABLE RESERVE ADD CONSTRAINT UX_RESERVE_SLOT UNIQUE (SLOT_KEY);
 1. 두 번째 요청의 `INSERT`가 유니크 인덱스에 막혀 중복 오류가 납니다.
 2. 컨트롤러가 `DataIntegrityViolationException`을 받아 "이미 예약된 시간입니다"로 응답합니다([`ReserveController.java`](src/main/java/com/commit/project1/reserve/controller/ReserveController.java#L140-L146)).
 
-**한계:** 위 스키마 SQL은 이 저장소에 없습니다. 동시 요청 시험은 브라우저 콘솔에서 직접 보낸 것이고 자동 테스트로는 옮기지 않았습니다.
+**한계:** 위 스키마는 원본 DDL이 아니라 코드와 설계 기록을 근거로 다시 만든 [docs/schema.sql](docs/schema.sql)입니다. 동시 요청 시험은 브라우저 콘솔에서 직접 보낸 것이고 자동 테스트로는 옮기지 않았습니다.
 
 </details>
 
@@ -105,7 +105,7 @@ src/main/resources
 | 이미 예약된 슬롯 번호 조회(취소 제외) | [`reserve-mapper.xml`](src/main/resources/mapper/reserve-mapper.xml#L51) |
 | 예약 시간(타임슬롯) 선택 화면 | [`reserve_time.js`](src/main/resources/static/js/pages/reserve/reserve_time.js) |
 | 예약 내역 조회 화면 | [`reserve_list.js`](src/main/resources/static/js/pages/reserve/reserve_list.js) |
-| 유니크 제약(가상 컬럼 `SLOT_KEY`) | 위 "동시 예약 방지"의 SQL (스키마 파일은 이 저장소에 없습니다) |
+| 유니크 제약(가상 컬럼 `SLOT_KEY`) | 위 "동시 예약 방지"의 SQL ([docs/schema.sql](docs/schema.sql)에서 다시 만든 스키마를 볼 수 있습니다) |
 
 ```java
 try {
@@ -121,7 +121,7 @@ DB의 중복 오류를 서비스 코드가 직접 판단하지 않고, 예외를
 
 ## 실행
 
-1. MariaDB에 `project-1` 데이터베이스를 준비합니다. (스키마 SQL은 이 저장소에 없습니다.)
+1. MariaDB에 `project-1` 데이터베이스를 준비합니다. ([docs/schema.sql](docs/schema.sql)로 테이블을 만듭니다. 원본이 아니라 다시 만든 스키마입니다.)
 2. `src/main/resources/application.yaml`의 DB 접속 정보와 업로드 경로(`file.upload.dir`)를 본인 환경에 맞게 고칩니다.
 3. 실행합니다.
 
@@ -135,7 +135,7 @@ DB의 중복 오류를 서비스 코드가 직접 판단하지 않고, 예외를
 - **통계**: 요청마다 전체 테이블을 집계하는 방식이라, 현재 데이터 규모에 맞춘 구조입니다. 데이터가 커지면 집계 결과를 저장하는 방식을 검토합니다.
 - **예약 거절 시점**: 시간을 고른 뒤 제출 시점에 거절 여부를 알게 됩니다. 시간을 고른 즉시 알려 주는 구조(예: Redis 슬롯 홀딩)가 다음 과제입니다.
 - **기사 배정**: 기사 테이블이 없어 임시 번호로 저장하며, 배정 기능은 구현 범위에 넣지 않았습니다.
-- **스키마 SQL**: 이 저장소에 포함되어 있지 않습니다.
+- **스키마 SQL**: 원본 DDL은 남아 있지 않아, 코드와 설계 기록으로 다시 만든 `docs/schema.sql`을 두었습니다. 길이와 기본값은 원본과 다를 수 있습니다.
 
 ## 기록
 
